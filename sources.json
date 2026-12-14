@@ -1,0 +1,54 @@
+{
+  "checked": "2026-12-14",
+  "aosp_revision": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+  "sources": [
+    {
+      "title": "AOSP: Simpleperf",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/README.md"
+    },
+    {
+      "title": "AOSP: 앱 프로파일링",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/android_application_profiling.md"
+    },
+    {
+      "title": "AOSP: 명령과 옵션",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/executable_commands_reference.md"
+    },
+    {
+      "title": "AOSP: Python 스크립트",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/scripts_reference.md"
+    },
+    {
+      "title": "AOSP: 플랫폼 프로파일링",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/android_platform_profiling.md"
+    },
+    {
+      "title": "AOSP: 프로파일 보기",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/view_the_profile.md"
+    },
+    {
+      "title": "AOSP: 샘플 필터",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/doc/sample_filter.md"
+    },
+    {
+      "title": "AOSP: report 구현",
+      "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/simpleperf/cmd_report.cpp"
+    },
+    {
+      "title": "Android: profileable",
+      "url": "https://developer.android.com/guide/topics/manifest/profileable-element"
+    },
+    {
+      "title": "Android NDK: Simpleperf",
+      "url": "https://developer.android.com/ndk/guides/simpleperf"
+    },
+    {
+      "title": "Linux: perf_event_open",
+      "url": "https://man7.org/linux/man-pages/man2/perf_event_open.2.html"
+    },
+    {
+      "title": "Linux: perf 권한",
+      "url": "https://docs.kernel.org/admin-guide/perf-security.html"
+    }
+  ]
+}

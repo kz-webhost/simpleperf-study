@@ -1,0 +1,6 @@
+# HOST: 같은 세션의 first.data와 binary_cache/를 사용합니다.
+python3 report.py -i first.data --sort dso
+python3 report.py -i first.data --sort tid,comm
+python3 report.py -i first.data --sort dso,symbol
+python3 report.py -i first.data --children -g
+python3 report_html.py -i first.data -o first-report.html

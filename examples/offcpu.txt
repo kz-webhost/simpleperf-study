@@ -1,0 +1,11 @@
+# HOST: 기기에서 기능과 tracepoint 접근 권한을 먼저 확인합니다.
+python3 run_simpleperf_on_device.py list --show-features
+
+python3 app_profiler.py -p com.example.app \
+  -r "-e task-clock:u -f 99 -g --duration 10 --trace-offcpu" \
+  -o offcpu.data
+
+python3 report_html.py -i offcpu.data --trace-offcpu on-cpu \
+  -o oncpu-report.html
+python3 report_html.py -i offcpu.data --trace-offcpu off-cpu \
+  -o offcpu-report.html

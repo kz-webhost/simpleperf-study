@@ -1,0 +1,8 @@
+# HOST: adb root를 지원하는 userdebug/eng 개발 이미지에 한합니다.
+adb root
+adb shell pidof surfaceflinger
+
+# 수집은 DEVICE에서, 파일 수집·분석은 HOST 스크립트가 도와줍니다.
+python3 app_profiler.py -np surfaceflinger \
+  -r "-e cpu-cycles -f 99 -g --duration 10" -o platform.data
+python3 report_html.py -i platform.data -o platform-report.html

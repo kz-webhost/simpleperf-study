@@ -1,0 +1,7 @@
+# HOST: Android NDK의 simpleperf 디렉터리에서 실행합니다.
+# com.example.app은 실제 설치된 패키지 이름으로 바꾸세요.
+python3 app_profiler.py -p com.example.app \
+  -r "-e task-clock:u -f 400 -g --duration 10" \
+  -o first.data
+
+python3 report_html.py -i first.data -o first-report.html
