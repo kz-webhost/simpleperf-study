@@ -1,0 +1,31 @@
+sample:
+  event_type: cpu-cycles
+  time: 485616632496017
+  event_count: 462873
+  thread_id: 11237
+  thread_name: sleep
+  vaddr_in_file: 2004c
+  file: /system/bin/linker64
+  symbol: [linker]soinfo::gnu_lookup(SymbolName&, version_info const*, unsigned int*) const
+  callchain:
+    vaddr_in_file: 1ff2a
+    file: /system/bin/linker64
+    symbol: [linker]soinfo::find_symbol_by_name(SymbolName&, version_info const*, elf64_sym const**) const
+    vaddr_in_file: 98ea
+    file: /system/bin/linker64
+    symbol: [linker]soinfo_do_lookup(soinfo*, char const*, version_info const*, soinfo**, LinkedList<soinfo, SoinfoListAllocator> const&, LinkedList<soinfo, SoinfoListAllocator> const&, elf64_sym const**)
+    vaddr_in_file: efea
+    file: /system/bin/linker64
+    symbol: [linker]bool soinfo::relocate<plain_reloc_iterator>(VersionTracker const&, plain_reloc_iterator&&, LinkedList<soinfo, SoinfoListAllocator> const&, LinkedList<soinfo, SoinfoListAllocator> const&)
+    vaddr_in_file: e596
+    file: /system/bin/linker64
+    symbol: [linker]soinfo::link_image(LinkedList<soinfo, SoinfoListAllocator> const&, LinkedList<soinfo, SoinfoListAllocator> const&, android_dlextinfo const*)
+    vaddr_in_file: aaf2
+    file: /system/bin/linker64
+    symbol: [linker]find_libraries(android_namespace_t*, soinfo*, char const* const*, unsigned long, soinfo**, std::__1::vector<soinfo*, std::__1::allocator<soinfo*>>*, unsigned long, int, android_dlextinfo const*, bool, bool, std::__1::unordered_map<soinfo const*, ElfReader, std::__1::hash<soinfo const*>, std::__1::equal_to<soinfo const*>, std::__1::allocator<std::__1::pair<soinfo const* const, ElfReader>>>&, std::__1::vector<android_namespace_t*, std::__1::allocator<android_namespace_t*>>*)
+    vaddr_in_file: 1c84a
+    file: /system/bin/linker64
+    symbol: [linker]__linker_init
+    vaddr_in_file: 230a2
+    file: /system/bin/linker64
+    symbol: [linker]_start

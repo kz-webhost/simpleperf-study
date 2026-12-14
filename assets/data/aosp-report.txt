@@ -1,0 +1,18 @@
+Cmdline: /data/local/tmp/simpleperf record -g sleep 1
+Arch: arm64
+Event: cpu-cycles (type 0, config 0)
+Samples: 21
+Event count: 3300345
+
+Overhead  Command     Pid    Tid    Shared Object          Symbol
+31.23%    sleep       11237  11237  /system/bin/linker64   [linker]soinfo::gnu_lookup(SymbolName&, version_info const*, unsigned int*) const
+22.00%    sleep       11237  11237  /system/bin/linker64   [linker]_rs_stir_if_needed
+22.00%    sleep       11237  11237  [kernel.kallsyms]      __fput
+16.48%    sleep       11237  11237  [kernel.kallsyms]      get_page_from_freelist
+6.06%     sleep       11237  11237  [kernel.kallsyms]      find_vma
+1.15%     sleep       11237  11237  [kernel.kallsyms]      __do_softirq
+1.09%     sleep       11237  11237  [kernel.kallsyms]      _raw_spin_unlock_irq
+0.00%     simpleperf  11237  11237  [kernel.kallsyms]      perf_event_comm
+0.00%     sleep       11237  11237  /system/lib64/libc.so  je_arena_tcache_fill_small
+0.00%     sleep       11237  11237  /system/lib64/libc.so  je_malloc
+0.00%     sleep       11237  11237  [kernel.kallsyms]      vma_adjust

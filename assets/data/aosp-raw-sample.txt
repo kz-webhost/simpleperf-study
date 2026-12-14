@@ -1,0 +1,20 @@
+record sample: type 9, misc 0x2, size 152
+  sample_type: 0x31e7
+  ip 0x7dc572a04c
+  pid 11237, tid 11237
+  time 485616632496017
+  id 49691
+  cpu 4, res 0
+  period 462873
+  callchain nr=9
+    0xfffffffffffffe00
+    0x7dc572a04c
+    0x7dc5729f2a
+    0x7dc57138ea
+    0x7dc5718fea
+    0x7dc5718596
+    0x7dc5714af2
+    0x7dc572684a
+    0x7dc572d0a2
+  user regs: abi=0
+  user stack: size 0 dyn_size 0

@@ -181,4 +181,39 @@
       $('#flame-detail').replaceChildren(strong,document.createTextNode(body));
     }));
   }
+  if ($('#sample-field-data')) {
+    const fields = JSON.parse($('#sample-field-data').textContent);
+    $$('[data-sample-field]').forEach(button => button.addEventListener('click', () => {
+      $$('[data-sample-field]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const [title, body] = fields[button.dataset.sampleField];
+      const strong = document.createElement('strong'); strong.textContent = title;
+      $('#sample-field-detail').replaceChildren(strong, document.createTextNode(body));
+    }));
+  }
+  if ($('#ring-slots')) {
+    const capacity = 8;
+    let head = 3, tail = 0, rejected = 0;
+    const render = () => {
+      const active = new Map();
+      for (let n = tail; n < head; n++) active.set(n % capacity, n + 1);
+      const slots = Array.from({ length: capacity }, (_, i) => {
+        const slot = document.createElement('div'), label = document.createElement('b');
+        slot.className = `ring-slot${active.has(i) ? ' filled' : ''}`;
+        label.textContent = active.has(i) ? `R${active.get(i)}` : '·';
+        const position = document.createElement('span'); position.textContent = `위치 ${i}`;
+        const state = document.createElement('span'); state.textContent = active.has(i) ? '읽기 전' : '빈 칸';
+        slot.append(position, label, state);
+        slot.setAttribute('aria-label', `물리 위치 ${i}, ${active.has(i) ? `레코드 ${active.get(i)}, 아직 읽지 않음` : '빈 칸'}`);
+        return slot;
+      });
+      $('#ring-slots').replaceChildren(...slots);
+      const full = head - tail === capacity;
+      $('#ring-state').textContent = `head=${head}, tail=${tail} · 읽지 않은 레코드 ${head-tail}개 · 공간 부족으로 거절된 쓰기 ${rejected}개.${full ? ' 버퍼가 가득 찼습니다. 읽지 않고 쓰기를 누르면 거절됩니다.' : ''}`;
+      $('#ring-read').disabled = head === tail;
+    };
+    $('#ring-write').addEventListener('click', () => { if (head-tail === capacity) rejected++; else head++; render(); });
+    $('#ring-read').addEventListener('click', () => { tail = Math.min(head, tail + 2); render(); });
+    $('#ring-reset').addEventListener('click', () => { head=3; tail=0; rejected=0; render(); });
+    render();
+  }
 })();

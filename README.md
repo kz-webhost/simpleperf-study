@@ -1,50 +1,50 @@
 # simpleperf 관측 노트
 
-Android simpleperf의 원리와 사용법을 배우는 9개 페이지의 한국어 HTML 문서. 왼쪽 학습 목차, 장내 목차, 검색, 코드 복사, 읽음 기록, 8개 해설 퀴즈와 6개 조작형 실험을 제공한다.
+Android simpleperf의 원리와 사용법을 배우는 10개 페이지의 한국어 HTML 문서. 큰 그림에서 시작해 직접 사용법을 익힌 뒤, 실제 AOSP 샘플과 커널·호출 스택 내부 동작으로 들어간다. 왼쪽 장 목차, 장내 목차, 검색, 복사, 읽음 기록과 조작형 학습 도해를 제공한다.
 
-## 보기
+## 보기와 수정
 
 ```sh
 python3 -m http.server 8767 --bind 127.0.0.1
-```
-
-index.html을 직접 열어도 본문을 읽을 수 있다. 빌드·패키지·외부 폰트·외부 런타임·분석 서비스가 필요 없다. 읽음 기록은 브라우저 localStorage에만 저장한다. 모든 페이지의 본문과 링크는 정적 HTML에 있고 JS가 없을 때 퀴즈 정답도 제공한다.
-
-## 구성과 수정
-
-- index.html: 개념·샘플링 실험·학습 경로
-- first-profile.html: HOST/DEVICE·앱 조건·첫 수집
-- internals.html: perf_event_open·PMU·버퍼
-- events.html: 이벤트·stat·IPC·멀티플렉싱
-- record.html: 대상·빈도·기간·명령 조립기
-- stacks.html: FP·DWARF·심볼·build ID
-- report.html: 이벤트 가중치·Self/Children·flame graph
-- recipes.html: 앱·시작·네이티브·off-CPU·비교
-- reference.html: 진단·명령·용어·공식 자료
-- examples/: 실행 전에 환경을 확인할 명령 텍스트 4개와 측정 양식 1개
-- tools/build.py: 콘텐츠 원본·HTML 및 색인 생성
-- assets/: 스타일·브라우저 상호작용
-- sources.json: 공식 출처와 AOSP 기준 revision
-
-```sh
 python3 tools/build.py
 python3 tools/check.py
 ```
 
-## 근거와 검증 범위
+콘텐츠 원본은 tools/build.py다. 생성된 HTML과 검색 색인도 함께 커밋한다. 외부 폰트·라이브러리·런타임·분석 서비스가 없으며 읽음 기록은 localStorage에만 저장한다. 정적 본문·도해·원시 출력과 필드 설명은 JavaScript 없이도 읽을 수 있다.
 
-AOSP main의 revision fc2494a2abd7ab21774d03deb09c1362bbb0bba8 및 Android/Linux 공식 자료를 2026-12-14 확인했다. NDK·기기 내장 도구의 버전별 차이는 각 도구 도움말로 확인한다. 샘플 수를 함수 호출 횟수나 전체 응답 지연으로 취급하지 않는다. cpu-cycles와 시간 이벤트, on-CPU와 off-CPU, Self와 누적 비용을 구분한다.
+## 학습 순서
 
-이 제작 환경에서는 실제 Android 기기에서 수집·보고 명령을 실행 검증하지 않았다. 모든 웹 도표·표본 숫자는 직접 만든 교육용 자료다. 브라우저 실험은 PMU·커널·스택 unwinder를 실행하는 시뮬레이터가 아니다.
+1. index.html: 실행 → 샘플 → 보고서, CPU 시간과 전체 지연, 샘플링 실험
+2. first-profile.html: HOST/DEVICE·앱 조건·첫 수집
+3. events.html: 이벤트·stat·IPC·멀티플렉싱
+4. record.html: 범위·빈도·기간·명령 조립기
+5. report.html: 가중치·Self/Children·flame graph
+6. samples.html: 실제 원시 샘플·메타데이터·주소·호출 경로·집계
+7. internals.html: perf_event_attr·PMU 인터럽트·바이트·링 버퍼·파일 구획
+8. stacks.html: FP·DWARF CFI의 메모리 복원 예제·심볼·build ID
+9. recipes.html: 앱·시작·네이티브·off-CPU·비교
+10. reference.html: 진단·명령·용어·공식 자료
 
-## 게시 정책
+## 실제 기록의 근거
 
-https://kz-webhost.github.io/simpleperf-study/ 에 게시한다. 모든 HTML에 noindex,nofollow,noimageindex를 유지하고 실제 배포 응답을 확인한다. 이 설정은 접근 제어나 검색 미노출의 절대 보장이 아니다. 루트에는 simpleperf-study/ 폴더 링크 하나만 추가한다. 실제 perf.data·수집 바이너리·소스 코드·개인 환경 설정은 게시하지 않는다.
+AOSP revision fc2494a2abd7ab21774d03deb09c1362bbb0bba8의 공개 testdata/perf_with_callchain_record.data를 읽었다. 기록의 메타데이터는 Pixel 2(walleye), Android 8.1.0, arm64, `simpleperf record -g sleep 1`이다. 최신 Android의 성능 기준이 아닌 데이터 구조 학습용 기록이다.
 
-## 검증 기록
+- fixture SHA-256: 52c7977133a076c45764fdd977ca0c049c430dfa2a5b5c37d35842bcd17afb85
+- 원본 20,743바이트, 21개 SAMPLE, sum(period)=3,300,345
+- 선택한 샘플 offset=5952, size=152, time=485616632496017, period=462873
+- 같은 revision의 공식 macOS x86_64 prebuilt(1.build.12901534)로 dump, report-sample --show-callchain, report를 실행했다.
+- assets/data/에는 해당 출력의 발췌, 전체 요약 보고서, 실제 원시 바이트와 21개 샘플 JSON을 보관한다. 출처와 수집기/리더 버전은 JSON에도 있다.
+- tools/inspect_fixture.py는 원본을 내려받아 해시 확인 후 표본을 직접 해석한다. 바이너리와 수집 실행 파일 자체는 게시하지 않는다.
+- 다른 교육용 숫자·그림·버퍼·메모리 복원 모형은 가상이라고 표시한다. 여기서 새 Android 기기의 수집 명령은 실행하지 않았다.
 
-- 정적 문서: HTML 9개, 내부 링크·앵커 224개, 중복 ID, 페이지별 noindex,nofollow, 검색 색인, 다운로드 5개와 화면 코드의 일치 확인.
-- app.js와 검색 색인의 JavaScript 구문 검사 통과.
-- 공식 출처 12개 HTTP 200 확인.
-- 실제 Chrome: 데스크톱 첫 화면과 SVG 도해, 샘플링 시작 위치 변경(parse 표본 0개), 수집 파이프라인 단계 변경, IPC 입력 변경(50M/100M=0.50), 네이티브 PID 및 FP 방식 명령 조립을 확인.
-- 브라우저 점검 도구 연결이 중간에 초기화되어 전체 모바일·모든 실험의 최종 UI 검증을 완료하지는 못했다. 실제 Android 기기에서의 수집·보고 명령은 검증하지 않았다.
+## 검증
+
+- HTML 10개: 내부 링크·앵커, 중복 ID, 페이지별 noindex,nofollow, 검색 색인, 다운로드와 화면 코드 일치 검사.
+- 실제 원시 바이트의 필드와 공식 dump 출력, report-sample 결과, report 총합·31.23%의 계산 일치 검사.
+- 앱과 검색 스크립트 구문 검사. 공식 출처 19개 HTTP 200 확인.
+- Chrome 데스크톱: 큰 그림·새 목차·실제 샘플 필드 도해·PERIOD 선택 설명·링 버퍼 포화(8개에서 추가 쓰기 1건 거절)를 확인했다.
+- 브라우저 도구가 중간에 초기화되어 모바일·모든 상호작용의 화면 검증은 완료하지 못했다.
+
+## 게시
+
+https://kz-webhost.github.io/simpleperf-study/ 에 게시한다. 모든 공개 HTML과 생성기에 noindex,nofollow,noimageindex를 유지하고 배포 후 실제 응답을 확인한다. noindex는 접근 제어나 검색 미노출의 절대 보장이 아니다. 루트의 simpleperf-study/ 폴더 링크는 유지하며 세부 페이지 목록은 추가하지 않는다. 사용자 앱의 프로파일·바이너리·개인 환경 정보는 게시하지 않는다.
