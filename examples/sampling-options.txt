@@ -1,0 +1,11 @@
+# HOST: Android NDK의 simpleperf/에서 실행합니다.
+# 이벤트 지원과 앱 접근 조건을 먼저 확인합니다.
+python3 run_simpleperf_on_device.py list
+
+# A: 실행 중 1초당 약 400개를 목표로 요청합니다.
+python3 app_profiler.py -p com.example.app \
+  -r "-e instructions:u -f 400 -g --duration 10" -o frequency.data
+
+# B: 같은 동작을 다시 재현합니다. 명령어 100만 개마다 샘플을 요청합니다.
+python3 app_profiler.py -p com.example.app \
+  -r "-e instructions:u -c 1000000 -g --duration 10" -o period.data

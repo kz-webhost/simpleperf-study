@@ -216,4 +216,22 @@
     $('#ring-reset').addEventListener('click', () => { head=3; tail=0; rejected=0; render(); });
     render();
   }
+  if ($('#sampling-rate')) {
+    const render=()=>{
+      const rate=Number($('#sampling-rate').value),active=Number($('#sampling-active').value);
+      const targetFrequency=4,eventPeriod=1000000;
+      const freqSamples=targetFrequency*active,periodSamples=rate*active/eventPeriod;
+      const man=n=>`${(n/10000).toLocaleString('ko-KR')}만`;
+      const dots=(id,count,label)=>{
+        const group=$(id); group.replaceChildren(...Array.from({length:count},()=>{const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');return dot;}));
+        group.setAttribute('aria-label',`${label} 모형의 추정 샘플 ${count}개`);
+      };
+      $('#sampling-f-math').textContent=`4 × CPU 실행 ${active}초 ≈ ${freqSamples}개`;
+      $('#sampling-f-period').textContent=`목표에 맞춘 이벤트 간격 ≈ ${man(rate/targetFrequency)} 명령어`;
+      $('#sampling-c-math').textContent=`${man(rate)} × ${active}초 ÷ 100만 ≈ ${periodSamples}개`;
+      dots('#sampling-f-dots',freqSamples,'-f'); dots('#sampling-c-dots',periodSamples,'-c');
+      $('#sampling-result').textContent=`선택한 1초 중 CPU 실행 ${active}초 · 총 ${man(rate*active)} 명령어. 이상적 추정: -f 4는 ${freqSamples}개, -c 1000000은 ${periodSamples}개. 실제 측정값이나 보장된 샘플 수가 아닙니다.`;
+    };
+    $('#sampling-rate').addEventListener('change',render);$('#sampling-active').addEventListener('change',render);render();
+  }
 })();

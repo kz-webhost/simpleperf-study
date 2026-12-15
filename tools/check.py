@@ -79,4 +79,4 @@ except (AssertionError,KeyError,ValueError,OSError) as e:
     errors.append(f'AOSP actual-data evidence inconsistent: {e}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(pages)} pages, {local_links} local links, unique IDs, section anchors, 5 example downloads, actual AOSP sample bytes/output/weighted report, complete search index.')
+print(f'PASS: {len(pages)} pages, {local_links} local links, unique IDs, section anchors, {len(list((ROOT/"examples").iterdir()))} example downloads, actual AOSP sample bytes/output/weighted report, complete search index.')

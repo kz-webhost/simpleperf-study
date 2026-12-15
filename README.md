@@ -17,7 +17,7 @@ python3 tools/check.py
 1. index.html: 실행 → 샘플 → 보고서, CPU 시간과 전체 지연, 샘플링 실험
 2. first-profile.html: HOST/DEVICE·앱 조건·첫 수집
 3. events.html: 이벤트·stat·IPC·멀티플렉싱
-4. record.html: 범위·빈도·기간·명령 조립기
+4. record.html: 범위·빈도·기간·명령 조립기·-f/-c의 네 가지 예시
 5. report.html: 가중치·Self/Children·flame graph
 6. samples.html: 실제 원시 샘플·메타데이터·주소·호출 경로·집계
 7. internals.html: perf_event_attr·PMU 인터럽트·바이트·링 버퍼·파일 구획
@@ -48,3 +48,9 @@ AOSP revision fc2494a2abd7ab21774d03deb09c1362bbb0bba8의 공개 testdata/perf_w
 ## 게시
 
 https://kz-webhost.github.io/simpleperf-study/ 에 게시한다. 모든 공개 HTML과 생성기에 noindex,nofollow,noimageindex를 유지하고 배포 후 실제 응답을 확인한다. noindex는 접근 제어나 검색 미노출의 절대 보장이 아니다. 루트의 simpleperf-study/ 폴더 링크는 유지하며 세부 페이지 목록은 추가하지 않는다. 사용자 앱의 프로파일·바이너리·개인 환경 정보는 게시하지 않는다.
+
+## 2026-12-15: -f / -c 예시 보강
+
+record.html#frequency에 같은 instructions:u 이벤트에서 실행량이 바뀌는 비교 도해, 실행량·CPU 실행 시간 조작 모형, 대기 때문에 표본이 적어지는 예시, -e에 따른 -c 단위, 같은 앱의 두 수집 명령을 추가했다. 모든 새 수치는 교육용 이상적 모형이라고 표시한다. sampling-options.txt를 포함해 다운로드는 6개다.
+
+AOSP 명령 문서의 실행 시간별 빈도 설명과 Linux perf_event_open의 sample_freq/sample_period를 대조했다. Chrome 데스크톱에서 400만→800만 명령어/실행 초 변경 시 추정 샘플 4/4→4/8, CPU 실행 0.25초 변경 시 1/2를 확인했다. Chrome 390×844에서 가로 스크롤 비교 SVG와 세로 배치 조작 도해를 확인했다. 새 Android 수집 명령은 여기서 실행하지 않았다.
